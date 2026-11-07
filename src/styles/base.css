@@ -1,0 +1,293 @@
+:root {
+  --ivory: #fbf5e9;
+  --ivory-2: #f5ead3;
+  --ivory-3: #ecdcb9;
+  --gold: #b8955a;
+  --gold-light: #dcc59a;
+  --gold-pale: #f3e9d2;
+  --gold-deep: #8a6a35;
+  --rani: #9e4a5a;
+  --rani-soft: #e3c1c1;
+  --rani-deep: #7a2e3e;
+  --maroon: #5a1a2a;
+  --maroon-deep: #3a0f1b;
+  --ink: #3b1a13;
+  --ink-soft: #6b4a3c;
+
+  --font-script: 'Great Vibes', 'Pinyon Script', cursive;
+  --font-head: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-deva: 'Tiro Devanagari Hindi', 'Noto Serif Devanagari', serif;
+
+  --gold-grad: linear-gradient(100deg, #6e5228 0%, #9a7a45 25%, #c8a870 42%, #9a7a45 58%, #6e5228 78%, #9a7a45 100%);
+  --gold-grad-light: linear-gradient(100deg, #b8955a 0%, #dcc59a 25%, #fff6d8 42%, #dcc59a 58%, #b8955a 78%, #dcc59a 100%);
+  --shadow-soft: 0 10px 30px -12px rgba(58, 15, 27, 0.35);
+  --radius: 22px;
+  --gutter: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--maroon-deep);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--ivory);
+  overflow-x: hidden;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.is-locked,
+html.is-locked body {
+  overflow: hidden;
+  height: 100%;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+}
+
+main {
+  position: relative;
+  overflow: hidden; /* clip parallax / slide-ins horizontally */
+}
+
+/* ── Section shell ─────────────────────────────────────────── */
+.section {
+  position: relative;
+  padding: 72px var(--gutter);
+  text-align: center;
+}
+
+.section-inner {
+  max-width: 460px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.paper {
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(90% 50% at 50% 100%, rgba(220, 197, 154, 0.25), transparent 70%),
+    var(--ivory);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  font-weight: 500;
+  margin: 0 0 10px;
+}
+
+.heading {
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: clamp(30px, 8.6vw, 44px);
+  line-height: 1.1;
+  margin: 0 0 14px;
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.lead {
+  font-family: var(--font-head);
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.script-latin {
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+/* ── Hindi ─────────────────────────────────────────────────
+   Devanagari fonts, slightly larger text, and no letter-spacing
+   or uppercase (they break the headline bar of Devanagari). */
+html.lang-hi {
+  --font-script: 'Amita', 'Tiro Devanagari Hindi', serif;
+  --font-head: 'Tiro Devanagari Hindi', 'Cormorant Garamond', serif;
+  --font-body: 'Mukta', 'Montserrat', system-ui, sans-serif;
+}
+html.lang-hi body {
+  font-size: 17px;
+}
+html.lang-hi body *:not(.script-latin) {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+html.lang-hi .eyebrow {
+  font-size: 15px;
+  font-weight: 600;
+}
+html.lang-hi .script {
+  line-height: 1.35;
+}
+html.lang-hi :is(.hero-eyebrow, .hero-date, .heart-label, .ring-label, .pill-hint, .gate-sub) {
+  font-size: 15px;
+}
+html.lang-hi :is(.field > span, .field legend, .family-label) {
+  font-size: 15px;
+}
+html.lang-hi .couple-parents {
+  font-size: 14px;
+}
+
+/* Gold shimmer sweep on headings */
+.shimmer {
+  background: var(--gold-grad);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+.on-dark .shimmer,
+.shimmer.light {
+  background-image: var(--gold-grad-light);
+}
+
+.on-dark {
+  color: var(--ivory);
+}
+
+/* ── Buttons ───────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.btn-gold {
+  color: var(--maroon-deep);
+  background: linear-gradient(135deg, #ecdcb8, #b8955a 55%, #9a7a45);
+  box-shadow: 0 6px 16px -6px rgba(148, 105, 31, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.btn-ghost {
+  color: currentColor;
+  border-color: currentColor;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-maroon {
+  color: var(--gold-pale);
+  background: linear-gradient(135deg, var(--rani-deep), var(--maroon) 60%, var(--maroon-deep));
+  box-shadow: 0 8px 22px -8px rgba(90, 26, 42, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+:focus-visible {
+  outline: 2px solid var(--rani);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Kangura: fort-battlement edge cut into the top of dark sections.
+   Painted in the previous section's colour (--kangura-prev). */
+.kangura {
+  position: relative;
+}
+.kangura::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1px;
+  height: 17px;
+  z-index: 7;
+  background: var(--kangura-prev, var(--ivory));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cpath d='M0 0h26v16h-4V9q0-5-9-8.5Q4 4 4 9v7H0z'/%3E%3C/svg%3E") repeat-x top / 26px 16px;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='16'%3E%3Cpath d='M0 0h26v16h-4V9q0-5-9-8.5Q4 4 4 9v7H0z'/%3E%3C/svg%3E") repeat-x top / 26px 16px;
+  pointer-events: none;
+}
+
+/* Elements animated in by GSAP start hidden only when JS motion runs */
+.motion [data-reveal] {
+  opacity: 0;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

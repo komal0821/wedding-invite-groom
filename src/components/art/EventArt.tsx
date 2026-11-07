@@ -1,0 +1,109 @@
+import type { EventTheme } from '../../data/wedding'
+
+/** Gold vine with a brass haldi bowl (urli) in the centre */
+function HaldiDeco() {
+  const leaf = (x: number, y: number, r: number) => (
+    <path key={`${x}-${y}`} d="M0 0c4-6 12-6 14 0-4 6-12 6-14 0z" fill="#8a9a5b" opacity=".75" transform={`translate(${x} ${y}) rotate(${r})`} />
+  )
+  return (
+    <svg viewBox="0 0 320 90" preserveAspectRatio="xMidYMin slice" aria-hidden>
+      <g fill="none" stroke="#a8844a" strokeWidth="1.2">
+        <path d="M0 22c40 18 80-14 120 6s20 18 40 18 0-2 40-18 80 12 120-6" />
+        <path d="M0 30c40 14 80-10 120 4" opacity=".5" />
+        <path d="M320 30c-40 14-80-10-120 4" opacity=".5" />
+      </g>
+      {[
+        [30, 24, -20],
+        [70, 30, 10],
+        [104, 20, -30],
+        [216, 20, 210],
+        [250, 30, 170],
+        [290, 24, 200],
+      ].map(([x, y, r]) => leaf(x, y, r))}
+      {[50, 88, 232, 270].map((x, i) => (
+        <g key={x} className="sway" style={{ animationDelay: `${-i * 0.4}s` }}>
+          <path d={`M${x} ${26 + (i % 2) * 2}v14`} stroke="#a8844a" strokeWidth=".8" />
+          <circle cx={x} cy={44 + (i % 2) * 2} r="3.2" fill="#e8cd86" stroke="#a8844a" strokeWidth=".6" />
+        </g>
+      ))}
+      {/* urli bowl with turmeric */}
+      <g transform="translate(160 54)">
+        <ellipse cy="-6" rx="22" ry="5" fill="#e8b84a" />
+        <path d="M-28-6h56c-4 14-16 20-28 20s-24-6-28-20z" fill="#b8955a" stroke="#8a6a35" />
+        <path d="M-20 4c12 4 28 4 40 0" fill="none" stroke="#f3e9d2" strokeWidth="1" opacity=".7" />
+        <circle cx="-8" cy="-9" r="3" fill="#f3e9d2" />
+        <circle cx="6" cy="-10" r="2.4" fill="#f3e9d2" />
+      </g>
+    </svg>
+  )
+}
+
+function SangeetDeco() {
+  const note = 'M0 0v-22l14-4v20M0 0a5 4 -20 1 1 -1 -1M14 -6a5 4 -20 1 1 -1 -1'
+  return (
+    <svg viewBox="0 0 320 90" preserveAspectRatio="xMidYMin slice" aria-hidden>
+      <g fill="none" stroke="#f6e7e2" strokeWidth="1" opacity=".5">
+        <path d="M0 40h320M0 46h320M0 52h320M0 58h320M0 64h320" />
+      </g>
+      {[
+        [40, 60],
+        [96, 48],
+        [150, 66],
+        [214, 44],
+        [270, 58],
+      ].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <g className="float-note" style={{ animationDelay: `${-i * 0.5}s` }}>
+            {i % 2 ? (
+              <path d={note} fill="none" stroke="#dcc59a" strokeWidth="2.2" strokeLinecap="round" />
+            ) : (
+              <>
+                <path d="M0 0v-26q8 4 12 12" fill="none" stroke="#e3c1c1" strokeWidth="2.2" strokeLinecap="round" />
+                <ellipse cx="-4" cy="0" rx="5.5" ry="4" fill="#e3c1c1" transform="rotate(-20 -4 0)" />
+              </>
+            )}
+          </g>
+        </g>
+      ))}
+      {/* dholak */}
+      <g transform="translate(160 22)">
+        <rect x="-22" y="-10" width="44" height="20" rx="10" fill="#9e4a5a" stroke="#dcc59a" />
+        <path d="M-16-9l8 18M-6-10l8 20M4-10l8 20" stroke="#dcc59a" strokeWidth="1" />
+      </g>
+    </svg>
+  )
+}
+
+function WeddingDeco() {
+  return (
+    <svg viewBox="0 0 320 90" preserveAspectRatio="xMidYMin slice" aria-hidden>
+      <g fill="none" stroke="#dcc59a" strokeWidth="1.4">
+        <path d="M110 88V46M210 88V46" />
+        <path d="M100 46h120" />
+        <path d="M104 46c0-22 26-34 56-40 30 6 56 18 56 40" />
+        <path d="M118 46c0-14 18-24 42-28 24 4 42 14 42 28" opacity=".6" />
+        <path d="M160 6V0" />
+        {Array.from({ length: 7 }, (_, i) => (
+          <path key={i} d={`M${112 + i * 16} 46q8 10 16 0`} />
+        ))}
+      </g>
+      <circle cx="160" cy="2" r="3" fill="#dcc59a" />
+      <g className="flicker-fire">
+        <path d="M160 86c-8-6-8-14 0-24 8 10 8 18 0 24z" fill="#d4a650" />
+        <path d="M160 86c-4-3-4-8 0-13 4 5 4 10 0 13z" fill="#f8efdc" />
+      </g>
+      {[30, 60, 260, 290].map((x, i) => (
+        <path key={x} d={`M${x} 0v${30 + (i % 2) * 14}`} stroke="#dcc59a" strokeDasharray="3 4" />
+      ))}
+      {[30, 60, 260, 290].map((x, i) => (
+        <circle key={x} cx={x} cy={34 + (i % 2) * 14} r="4" fill="#9e4a5a" stroke="#dcc59a" />
+      ))}
+    </svg>
+  )
+}
+
+export function EventDeco({ theme }: { theme: EventTheme }) {
+  if (theme === 'haldi' || theme === 'mehendi') return <HaldiDeco />
+  if (theme === 'sangeet') return <SangeetDeco />
+  return <WeddingDeco />
+}
