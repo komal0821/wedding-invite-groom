@@ -65,7 +65,7 @@ const HOME_MAP = 'https://maps.app.goo.gl/XFChrd1UpP8LTvEH7'
 
 export const wedding = {
   /** ✏️ The final public URL (needed for the WhatsApp link preview image) */
-  siteUrl: 'https://your-wedding-site.vercel.app',
+  siteUrl: 'https://komal0821.github.io/wedding-invitation-digital',
   timeZone: 'Asia/Kolkata',
 
   bride: {
@@ -78,7 +78,7 @@ export const wedding = {
       en: 'Gentle, cheerful and the heart of her family — she fills every home with warmth.',
       hi: 'सरल, हँसमुख और परिवार की लाडली — जहाँ जाती है, अपनापन बिखेर देती है।',
     },
-    photo: '/images/bride.webp',
+    photo: 'images/bride.webp',
   } satisfies Person,
 
   groom: {
@@ -91,7 +91,7 @@ export const wedding = {
       en: 'Calm, caring and devoted to his family — a son his parents are proud of.',
       hi: 'शांत, स्नेही और परिवार के प्रति समर्पित — माता-पिता का गौरव।',
     },
-    photo: '/images/groom.webp',
+    photo: 'images/groom.webp',
   } satisfies Person,
 
   /** ✏️ Wedding start (hearts + countdown). Time not confirmed yet — set to 7 PM. */
@@ -153,7 +153,7 @@ export const wedding = {
   },
 
   music: {
-    src: '/music/song.mp3',
+    src: 'music/song.mp3',
     volume: 0.5,
   },
 
@@ -181,12 +181,12 @@ export const wedding = {
    */
   images: {
     /** Optional painted garden background for the invitation screen (replaces the drawn garden) */
-    heroBg: '/images/hero-bg.webp',
+    heroBg: 'images/hero-bg.webp',
     /** Opening screen: the parents greeting guests with folded hands (pranam). Any format works */
     /** Optional full-screen painting for the opening screen (replaces the drawn hands) */
-    gateArt: '/images/gate-art.webp',
+    gateArt: 'images/gate-art.webp',
     /** Optional landscape version of it for laptops / desktops */
-    gateArtWide: '/images/gate-art-wide.webp',
+    gateArtWide: 'images/gate-art-wide.webp',
     /** Where the hands meet in each painting, in % of its width / height: the light glows from here */
     gateArtFocus: [53, 57.5] as [number, number],
     gateArtWideFocus: [50, 59] as [number, number],
@@ -194,17 +194,17 @@ export const wedding = {
      * Mandap: bride and groom as two cut-outs drawn on the SAME canvas size, so that when
      * both are placed on top of each other they form the couple. They walk in from the sides.
      */
-    ganesh: '/images/ganesh.webp',
+    ganesh: 'images/ganesh.webp',
     /** The mandap painting (2:3 portrait) */
-    mandapScene: '/images/mandap-scene.webp',
-    baraat: '/images/baraat.webp',
+    mandapScene: 'images/mandap-scene.webp',
+    baraat: 'images/baraat.webp',
   },
 
   /** Link-preview text (WhatsApp / social) — shown before the guest picks a language */
   meta: {
     title: 'Kajal & Manuranjan · शुभ विवाह · Wedding Invitation',
     description: 'You are cordially invited · आप सादर आमंत्रित हैं · 18–20 February 2027 · Hajipur & Sonpur, Bihar',
-    ogImage: '/images/og-image.jpg',
+    ogImage: 'images/og-image.jpg',
   },
 }
 

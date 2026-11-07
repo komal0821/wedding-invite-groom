@@ -74,9 +74,9 @@ export function Hero({ play }: { play: boolean }) {
 
       {painted && (
         <div className="hero-paint" aria-hidden>
-          <img className="hp-vine hp-vine-l" src="/images/hero-vine-l.webp" alt="" />
-          <img className="hp-vine hp-vine-r" src="/images/hero-vine-r.webp" alt="" />
-          <img className="hp-strip" src="/images/hero-strip.webp" alt="" />
+          <img className="hp-vine hp-vine-l" src="images/hero-vine-l.webp" alt="" />
+          <img className="hp-vine hp-vine-r" src="images/hero-vine-r.webp" alt="" />
+          <img className="hp-strip" src="images/hero-strip.webp" alt="" />
           <span className="hp-mist" />
           <span className="hp-sheen" />
         </div>

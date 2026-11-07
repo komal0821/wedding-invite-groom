@@ -14,7 +14,7 @@ function listImages(): string[] {
   try {
     return readdirSync(imagesDir)
       .filter((f) => /\.(webp|jpe?g|png|avif|svg)$/i.test(f))
-      .map((f) => '/images/' + f)
+      .map((f) => 'images/' + f)
   } catch {
     return []
   }
@@ -26,7 +26,7 @@ function weddingMeta(): Plugin {
   const tokens: Record<string, string> = {
     __TITLE__: esc(wedding.meta.title),
     __DESCRIPTION__: esc(wedding.meta.description),
-    __OG_IMAGE__: esc(site + wedding.meta.ogImage),
+    __OG_IMAGE__: esc(site + '/' + wedding.meta.ogImage.replace(/^\//, '')),
     __SITE_URL__: esc(site + '/'),
   }
   return {
@@ -50,6 +50,8 @@ function watchImages(): Plugin {
 }
 
 export default defineConfig({
+  // Relative asset URLs: works at a domain root (Vercel/Netlify) and in a sub-folder (GitHub Pages)
+  base: './',
   plugins: [react(), weddingMeta(), watchImages()],
   define: {
     __AVAILABLE_IMAGES__: JSON.stringify(listImages()),

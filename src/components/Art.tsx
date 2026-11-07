@@ -5,7 +5,7 @@ const stem = (p: string) => p.replace(/\.[a-z0-9]+$/i, '').toLowerCase()
 
 /**
  * The file actually present in /public/images for a configured path.
- * Any format works: '/images/bride.jpg' also finds bride.png, bride.webp…
+ * Any format works: 'images/bride.jpg' also finds bride.png, bride.webp…
  */
 export function resolveImage(src?: string) {
   if (!src) return undefined
