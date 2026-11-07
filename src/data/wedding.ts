@@ -65,7 +65,7 @@ const HOME_MAP = 'https://maps.app.goo.gl/XFChrd1UpP8LTvEH7'
 
 export const wedding = {
   /** ✏️ The final public URL (needed for the WhatsApp link preview image) */
-  siteUrl: 'https://komal0821.github.io/wedding-invitation-digital',
+  siteUrl: 'https://wedding-invitation-digital.vercel.app',
   timeZone: 'Asia/Kolkata',
 
   bride: {
