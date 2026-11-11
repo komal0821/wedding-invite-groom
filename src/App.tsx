@@ -15,7 +15,6 @@ import { MeetCouple } from './sections/MeetCouple'
 import { Story } from './sections/Story'
 import { Events } from './sections/Events'
 import { MandapReveal } from './sections/MandapReveal'
-import { Hashtag } from './sections/Hashtag'
 import { Rsvp } from './sections/Rsvp'
 import { Contacts } from './sections/Contacts'
 import { Countdown } from './sections/Countdown'
@@ -60,7 +59,6 @@ export function App() {
         <Story />
         <Events />
         <MandapReveal />
-        <Hashtag />
         <Rsvp />
         <Contacts />
         <Countdown />

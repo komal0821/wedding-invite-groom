@@ -31,18 +31,18 @@ export function MandapReveal() {
       if (REDUCED) return
       const [fx, fy] = SCENE.fire
       gsap
-        .timeline({ scrollTrigger: { trigger: ref.current, start: 'top 35%', once: true } })
-        .fromTo('.scene-fireglow', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'power2.out' }, 0)
+        .timeline({ scrollTrigger: { trigger: ref.current, start: 'top 75%', once: true } })
+        .fromTo('.scene-fireglow', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' }, 0)
         .fromTo(
           '.scene-inner',
           { clipPath: `circle(0% at ${fx}% ${fy}%)` },
-          { clipPath: `circle(130% at ${fx}% ${fy}%)`, duration: 2.6, ease: 'power2.inOut' },
-          0.3,
+          { clipPath: `circle(130% at ${fx}% ${fy}%)`, duration: 1.6, ease: 'power2.out' },
+          0.1,
         )
-        .to('.scene-fireglow', { opacity: 0, duration: 1 }, 1.6)
-        .from('.mandap-copy > *', { opacity: 0, y: 22, stagger: 0.12, duration: 0.9, ease: 'power2.out' }, 0.6)
-        .fromTo('.scene-shine', { xPercent: -160 }, { xPercent: 160, duration: 1.5, ease: 'power1.inOut' }, 2.4)
-        .to('.scene-img', { scale: 1.045, duration: 9, ease: 'sine.inOut', repeat: -1, yoyo: true }, 2.9)
+        .to('.scene-fireglow', { opacity: 0, duration: 0.8 }, 1)
+        .from('.mandap-copy > *', { opacity: 0, y: 22, stagger: 0.1, duration: 0.8, ease: 'power2.out' }, 0.3)
+        .fromTo('.scene-shine', { xPercent: -160 }, { xPercent: 160, duration: 1.4, ease: 'power1.inOut' }, 1.5)
+        .to('.scene-img', { scale: 1.045, duration: 9, ease: 'sine.inOut', repeat: -1, yoyo: true }, 1.8)
     },
     { scope: ref },
   )

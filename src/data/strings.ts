@@ -61,13 +61,6 @@ export const strings = {
       heading: 'Where two souls become one',
       lead: 'Seven vows · seven pheras · seven lifetimes',
     },
-    hashtag: {
-      eyebrow: 'Share the love',
-      heading: 'Capture every moment',
-      lead: 'Tag your photos & stories so we can relive the celebrations through your eyes',
-      hint: 'Tap to copy',
-      copied: 'Copied!',
-    },
     rsvp: {
       eyebrow: 'Kindly respond',
       heading: 'Will you join us?',
@@ -173,13 +166,6 @@ export const strings = {
       eyebrow: 'पवित्र मंडप में',
       heading: 'जहाँ दो आत्माएँ एक होती हैं',
       lead: 'सात वचन · सात फेरे · सात जन्म',
-    },
-    hashtag: {
-      eyebrow: 'यादें साझा करें',
-      heading: 'हर पल संजोएँ',
-      lead: 'अपनी तस्वीरें इस हैशटैग के साथ साझा करें, ताकि हम हर पल फिर से जी सकें',
-      hint: 'कॉपी करने के लिए दबाएँ',
-      copied: 'कॉपी हो गया!',
     },
     rsvp: {
       eyebrow: 'कृपया सूचित करें',
