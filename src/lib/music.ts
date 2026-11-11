@@ -67,37 +67,54 @@ function fadeTo(target: number, ms: number, done?: () => void) {
   requestAnimationFrame(step)
 }
 
+let starting = false
+
 /** Must be called from a user gesture (tap) — browser autoplay rules */
 export function playMusic() {
-  if (!state.available) return
+  if (!state.available || starting) return
   const a = getAudio()
+  if (!a.paused) {
+    fadeTo(wedding.music.volume, 1500)
+    return
+  }
+  starting = true
   a.play()
     .then(() => fadeTo(wedding.music.volume, 2500))
-    .catch(() => set({ playing: false }))
+    .catch(() => set({ playing: !a.paused }))
+    .finally(() => {
+      starting = false
+    })
 }
 
 /**
  * Start the music as early as the browser allows: right away if autoplay is permitted,
- * otherwise on the guest's very first touch, click or key press anywhere on the page.
+ * otherwise on the guest's first completed tap, click or key press anywhere on the page.
+ * Phones only allow sound from a *finished* tap (touchend / click), never from touchstart,
+ * so we listen for those and keep retrying on every tap until the music is really playing.
  */
-export function startMusicEarly() {
-  if (!state.available) return
-  const events = ['pointerdown', 'touchstart', 'keydown'] as const
-  const onFirst = () => {
-    events.forEach((e) => document.removeEventListener(e, onFirst, true))
-    if (!state.playing) playMusic()
-  }
-  events.forEach((e) => document.addEventListener(e, onFirst, { capture: true, passive: true }))
-  getAudio()
-    .play()
-    .then(() => {
-      events.forEach((e) => document.removeEventListener(e, onFirst, true))
-      fadeTo(wedding.music.volume, 2500)
-    })
-    .catch(() => {
-      // autoplay blocked (normal): wait for the first touch
-    })
+const UNLOCK_EVENTS = ['touchend', 'pointerup', 'click', 'keydown'] as const
+let unlocking = false
+
+function onUnlockGesture() {
+  if (state.playing || userPaused) return stopUnlocking()
+  playMusic()
 }
+function stopUnlocking() {
+  if (!unlocking) return
+  unlocking = false
+  UNLOCK_EVENTS.forEach((e) => document.removeEventListener(e, onUnlockGesture, true))
+}
+
+export function startMusicEarly() {
+  if (!state.available || unlocking) return
+  unlocking = true
+  UNLOCK_EVENTS.forEach((e) => document.addEventListener(e, onUnlockGesture, { capture: true, passive: true }))
+  getAudio().addEventListener('playing', stopUnlocking, { once: true })
+  playMusic() // works where autoplay is allowed; otherwise the first tap starts it
+}
+
+/** Set when the guest pauses with the music button, so a later tap doesn't restart it */
+let userPaused = false
 
 export function pauseMusic() {
   if (!audio) return
@@ -105,8 +122,13 @@ export function pauseMusic() {
 }
 
 export function toggleMusic() {
-  if (state.playing) pauseMusic()
-  else playMusic()
+  if (state.playing) {
+    userPaused = true
+    pauseMusic()
+  } else {
+    userPaused = false
+    playMusic()
+  }
 }
 
 // Pause when the guest switches apps; resume if it was playing
