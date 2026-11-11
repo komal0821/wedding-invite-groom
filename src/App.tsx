@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { LazyMotion } from 'framer-motion'
 import { preloadConfetti } from './lib/confetti'
 import { initReveals, initSmoothScroll, lockScroll, REDUCED, ScrollTrigger } from './lib/motion'
+import { startMusicEarly } from './lib/music'
 import { Gate } from './components/Gate'
 import { Petals } from './components/Petals'
 import { ScrollProgress } from './components/ScrollProgress'
@@ -32,6 +33,7 @@ export function App() {
     initSmoothScroll()
     lockScroll(true)
     initReveals()
+    startMusicEarly()
     // Load the on-demand chunks once the first paint is done
     const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 1500))
     idle(() => preloadConfetti())

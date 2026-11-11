@@ -152,6 +152,7 @@ export const wedding = {
     whatsappFallback: '+916201646432', // bride's father
   },
 
+  /** Background music: song.mp3 is the 0:10–0:30 part of the chosen song, looped with soft fades */
   music: {
     src: 'music/song.mp3',
     volume: 0.5,
