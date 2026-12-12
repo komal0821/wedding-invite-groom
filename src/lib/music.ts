@@ -131,9 +131,15 @@ export function playMusic() {
  * Start the music on the guest's first completed tap, click or key press anywhere on the
  * page. Phones only allow sound from a *finished* tap (touchend / click), never from
  * touchstart, so we listen for those and keep retrying on every tap until it really plays.
- * (No attempt on page load: a blocked autoplay can spoil the load on some Android browsers.)
+ * Computers also get one try on page load; phones never do (a blocked autoplay can spoil
+ * the load on some Android browsers).
  */
-const UNLOCK_EVENTS = ['touchend', 'pointerup', 'click', 'keydown'] as const
+const UNLOCK_EVENTS = ['mousedown', 'touchend', 'pointerup', 'click', 'keydown'] as const
+
+/** Phones and tablets: never try sound before a tap (it can spoil the load on Android) */
+const isMobile = () =>
+  typeof navigator !== 'undefined' &&
+  (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1)
 let unlocking = false
 
 function onUnlockGesture() {
@@ -150,6 +156,9 @@ export function startMusicEarly() {
   if (!state.available || unlocking) return
   unlocking = true
   UNLOCK_EVENTS.forEach((e) => document.addEventListener(e, onUnlockGesture, { capture: true, passive: true }))
+  // On computers the browser sometimes allows sound right away (e.g. Chrome for a site
+  // the visitor has played media on before). If it's blocked, the first click starts it.
+  if (!isMobile()) playMusic()
 }
 
 /** Set when the guest pauses with the music button, so a later tap doesn't restart it */

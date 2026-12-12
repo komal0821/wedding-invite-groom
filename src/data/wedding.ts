@@ -165,12 +165,12 @@ export const wedding = {
   },
 
   /**
-   * Background music: "Mangal Rang", played from `start` (seconds) and looped back
+   * Background music: "Jai Jai Ram", played from `start` (seconds) and looped back
    * to `start` with soft fades. Add `end: <seconds>` to loop a shorter part.
    */
   music: {
-    src: 'music/mangal-rang.mp3',
-    start: 48,
+    src: 'music/jai-jai-ram.mp3',
+    start: 0,
     end: undefined as number | undefined,
     volume: 0.5,
   },
