@@ -17,25 +17,45 @@ let gain = 0
 let envRaf = 0
 
 /**
- * Fade in at the start of each loop and out before its end, so the cut never clicks.
- * song.mp3 begins with a short lead-in (LEAD seconds) that primes stricter Android
- * decoders; it stays silent, so the music is heard from the chosen start point.
+ * The music plays the part of the song from music.start to music.end (or the song's end)
+ * and loops back to music.start. It fades in at the start of each loop and out before
+ * its end, so the cut never clicks; anything before the start point stays silent.
  */
-const LEAD = 0.5
+const START = wedding.music.start ?? 0
 const EDGE_IN = 1.2
 const EDGE_OUT = 1.8
-function edgeEnvelope(a: HTMLAudioElement) {
+function loopEnd(a: HTMLAudioElement) {
   const d = a.duration
-  if (!isFinite(d) || d <= LEAD + EDGE_IN + EDGE_OUT) return 1
+  const end = wedding.music.end
+  if (!isFinite(d)) return end ?? Infinity
+  return end ? Math.min(end, d) : d
+}
+function edgeEnvelope(a: HTMLAudioElement) {
+  const end = loopEnd(a)
   const t = a.currentTime
-  return Math.max(0, Math.min(1, (t - LEAD) / EDGE_IN, (d - t) / EDGE_OUT))
+  if (!isFinite(end)) return Math.max(0, Math.min(1, (t - START) / EDGE_IN))
+  if (end - START <= EDGE_IN + EDGE_OUT) return 1
+  return Math.max(0, Math.min(1, (t - START) / EDGE_IN, (end - t) / EDGE_OUT))
 }
 
-/** Keeps audio.volume = gain × loop envelope while playing */
+/** Jump to the start point if playback is before it */
+function seekToStart(a: HTMLAudioElement) {
+  if (a.currentTime < START - 0.25) {
+    try {
+      a.currentTime = START
+    } catch {
+      /* metadata not loaded yet; retried on loadedmetadata */
+    }
+  }
+}
+
+/** Keeps audio.volume = gain × loop envelope while playing, and loops back to the start */
 function runEnvelope() {
   cancelAnimationFrame(envRaf)
   const step = () => {
     if (!audio || audio.paused) return
+    if (audio.currentTime >= loopEnd(audio) - 0.05) audio.currentTime = START
+    else seekToStart(audio)
     audio.volume = Math.max(0, Math.min(1, gain * edgeEnvelope(audio)))
     envRaf = requestAnimationFrame(step)
   }
@@ -44,10 +64,18 @@ function runEnvelope() {
 
 function getAudio() {
   if (!audio) {
-    audio = new Audio(wedding.music.src)
-    audio.loop = true
+    // #t= asks the browser to begin loading at the start point
+    audio = new Audio(START ? `${wedding.music.src}#t=${START}` : wedding.music.src)
+    audio.loop = !START && !wedding.music.end
     audio.preload = 'none'
     audio.volume = 0
+    audio.addEventListener('loadedmetadata', () => audio && seekToStart(audio))
+    // Fallback if the loop jump was missed (e.g. the tab was throttled)
+    audio.addEventListener('ended', () => {
+      if (!audio || audio.loop) return
+      audio.currentTime = START
+      audio.play().catch(() => {})
+    })
     // A failed load is never final: drop this element so the next tap builds a fresh one
     audio.addEventListener('error', () => {
       audio = null

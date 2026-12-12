@@ -102,7 +102,38 @@ function WeddingDeco() {
   )
 }
 
+/** Marigold toran with a puja thali: diya, roli and akshat */
+function TilakDeco() {
+  return (
+    <svg viewBox="0 0 320 90" preserveAspectRatio="xMidYMin slice" aria-hidden>
+      <path d="M0 6q160 34 320 0" fill="none" stroke="#dcc59a" strokeWidth="1.2" />
+      {[24, 56, 88, 120, 200, 232, 264, 296].map((x, i) => {
+        const y = 6 + 34 * (1 - ((x - 160) / 160) ** 2) * 0.5
+        return (
+          <g key={x} className="sway" style={{ animationDelay: `${-i * 0.35}s` }}>
+            <path d={`M${x} ${y}v${10 + (i % 2) * 6}`} stroke="#dcc59a" strokeWidth=".8" />
+            <circle cx={x} cy={y + 14 + (i % 2) * 6} r="4" fill={i % 2 ? '#f0a030' : '#e8722a'} stroke="#b8552a" strokeWidth=".5" />
+          </g>
+        )
+      })}
+      {/* thali */}
+      <g transform="translate(160 62)">
+        <ellipse rx="40" ry="10" fill="#d9b46a" stroke="#9a7a45" />
+        <ellipse rx="32" ry="7" fill="none" stroke="#9a7a45" strokeWidth=".6" opacity=".7" />
+        <circle cx="-18" cy="0" r="5" fill="#c2302a" />
+        <circle cx="18" cy="0" r="5" fill="#f3e9d2" />
+        <path d="M-8 2h16c-1 5-4 7-8 7s-7-2-8-7z" fill="#a8844a" />
+        <g className="flicker-fire">
+          <path d="M0 2c-4-3-4-8 0-14 4 6 4 11 0 14z" fill="#f0a030" />
+          <path d="M0 2c-2-2-2-4 0-7 2 3 2 5 0 7z" fill="#fff4d6" />
+        </g>
+      </g>
+    </svg>
+  )
+}
+
 export function EventDeco({ theme }: { theme: EventTheme }) {
+  if (theme === 'tilak') return <TilakDeco />
   if (theme === 'haldi' || theme === 'mehendi') return <HaldiDeco />
   if (theme === 'sangeet') return <SangeetDeco />
   return <WeddingDeco />

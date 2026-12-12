@@ -16,7 +16,7 @@
 export type Lang = 'en' | 'hi'
 export type T = { en: string; hi: string }
 
-export type EventTheme = 'haldi' | 'sangeet' | 'wedding' | 'mehendi' | 'reception'
+export type EventTheme = 'tilak' | 'haldi' | 'sangeet' | 'wedding' | 'mehendi' | 'reception'
 
 export interface WeddingEvent {
   id: string
@@ -99,6 +99,18 @@ export const wedding = {
 
   events: [
     {
+      id: 'tilak',
+      name: { en: 'Tilak', hi: 'तिलक' },
+      tagline: { en: 'The tilak ceremony at the groom’s home', hi: 'वर पक्ष के घर तिलक समारोह' },
+      theme: 'tilak',
+      start: '2027-02-15T11:00:00+05:30', // ✏️ time not confirmed
+      end: '2027-02-15T18:00:00+05:30',
+      timeNote: { en: 'onwards', hi: 'से' },
+      venue: { en: 'Mithlesh Devi Sadan', hi: 'मिथलेश देवी सदन' },
+      address: { en: 'Mathia Bhopat, Motihari, Bihar 845315', hi: 'मठिया भोपत, मोतिहारी, बिहार 845315' },
+      mapUrl: 'https://maps.app.goo.gl/p1HuQbzdvR8LwqzQ9',
+    },
+    {
       id: 'haldi',
       name: { en: 'Haldi & Matkor', hi: 'हल्दी एवं मटकोर' },
       tagline: { en: 'Turmeric, the matkor rituals and blessings', hi: 'हल्दी, मटकोर की रस्म और आशीर्वाद के संग' },
@@ -152,9 +164,14 @@ export const wedding = {
     whatsappFallback: '+916201646432', // bride's father
   },
 
-  /** Background music: song.mp3 is the 0:10–0:30 part of the chosen song, looped with soft fades */
+  /**
+   * Background music: "Mangal Rang", played from `start` (seconds) and looped back
+   * to `start` with soft fades. Add `end: <seconds>` to loop a shorter part.
+   */
   music: {
-    src: 'music/song.mp3',
+    src: 'music/mangal-rang.mp3',
+    start: 48,
+    end: undefined as number | undefined,
     volume: 0.5,
   },
 
@@ -204,7 +221,7 @@ export const wedding = {
   /** Link-preview text (WhatsApp / social) — shown before the guest picks a language */
   meta: {
     title: 'Kajal & Manuranjan · शुभ विवाह · Wedding Invitation',
-    description: 'You are cordially invited · आप सादर आमंत्रित हैं · 18–20 February 2027 · Hajipur & Sonpur, Bihar',
+    description: 'You are cordially invited · आप सादर आमंत्रित हैं · 15–20 February 2027 · Motihari, Hajipur & Sonpur, Bihar',
     ogImage: 'images/og-image.jpg',
   },
 }

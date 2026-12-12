@@ -1,6 +1,6 @@
 # Background music
 
-Save your track here as **`song.mp3`**. The path is set in `src/data/wedding.ts` → `music.src`.
+Save your track here. The path and the second it starts from are set in `src/data/wedding.ts` → `music.src` / `music.start`.
 
 - The music starts when the guest taps "Tap to open". Browsers block autoplay before a tap.
 - Keep it small for phones: 96–128 kbps, trimmed to 1–2 minutes (it loops). That's about 1–2 MB.

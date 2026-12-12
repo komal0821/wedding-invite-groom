@@ -91,7 +91,7 @@ Without the parameter the gate shows `greeting.defaultGuest`.
 
 ## Music
 
-Put your track at **`public/music/song.mp3`**. It starts only when the guest taps
+Put your track in **`public/music/`** and set `music.src` (and `music.start`, the second it starts from) in `src/data/wedding.ts`. It starts only when the guest taps
 "Tap to open" (browsers block autoplay before a tap) and fades in over 2.5 s. It pauses
 when the guest switches apps and resumes when they return. The floating button at the
 bottom right toggles it. If the file is missing, the button doesn't appear.

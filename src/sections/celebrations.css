@@ -306,6 +306,20 @@ html.lang-hi .event-info {
   opacity: 0.8;
 }
 
+.theme-tilak {
+  color: #fdf0dc;
+  background:
+    radial-gradient(circle, rgba(255, 220, 150, 0.18) 1.3px, transparent 1.9px) 0 0 / 16px 16px,
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 196, 110, 0.45), transparent 60%),
+    linear-gradient(170deg, #d9661e 0%, #b8401f 50%, #7e2420 100%);
+}
+.theme-tilak .event-name {
+  color: #ffe2a8;
+}
+.theme-tilak .btn-event {
+  background: #fdf0dc;
+  color: #7e2420;
+}
 .theme-haldi {
   color: #4a3416;
   background:
