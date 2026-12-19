@@ -31,6 +31,8 @@ export interface WeddingEvent {
    * e.g. { en: 'onwards', hi: 'से' } → "7:00 PM onwards" / "शाम 7:00 बजे से"
    */
   timeNote?: T
+  /** Optional extra line shown above the time, e.g. when the baraat departs */
+  scheduleNote?: T
   venue: T
   address: T
   /** Google Maps link ("Share" → "Copy link" in the Maps app) */
@@ -136,6 +138,7 @@ export const wedding = {
       tagline: { en: 'Seven pheras, a lifetime together', hi: 'सात फेरे, सात जन्मों का साथ' },
       theme: 'wedding',
       start: '2027-02-20T16:00:00+05:30',
+      scheduleNote: { en: 'Baraat departs at 2:00 PM', hi: 'बारात प्रस्थान: दोपहर 2:00 बजे' },
       end: '2027-02-21T02:00:00+05:30',
       timeNote: { en: 'onwards', hi: 'से' },
       venue: { en: 'Aashiyana Palace', hi: 'आशियाना पैलेस' },

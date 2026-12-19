@@ -38,6 +38,12 @@ function EventCard({ ev }: { ev: WeddingEvent }) {
             <CalendarIcon />
             {longDate(ev.start, lang)}
           </li>
+          {ev.scheduleNote && (
+            <li>
+              <ClockIcon />
+              {t(ev.scheduleNote)}
+            </li>
+          )}
           <li>
             <ClockIcon />
             {eventTime(ev, lang)}

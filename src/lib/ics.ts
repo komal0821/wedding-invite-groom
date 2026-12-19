@@ -26,6 +26,9 @@ const title = (ev: WeddingEvent, lang: Lang) =>
   `${ev.name[lang]} · ${wedding.groom.name[lang]} ${lang === 'hi' ? 'संग' : '&'} ${wedding.bride.name[lang]}`
 const where = (ev: WeddingEvent, lang: Lang) => `${ev.venue[lang]}, ${ev.address[lang]}`
 
+const details = (ev: WeddingEvent, lang: Lang) =>
+  [ev.tagline[lang], ev.scheduleNote?.[lang], ev.mapUrl].filter(Boolean).join('\n')
+
 export function buildIcs(ev: WeddingEvent, lang: Lang) {
   const lines = [
     'BEGIN:VCALENDAR',
@@ -40,7 +43,7 @@ export function buildIcs(ev: WeddingEvent, lang: Lang) {
     `DTEND:${stamp(ev.end)}`,
     `SUMMARY:${escapeText(title(ev, lang))}`,
     `LOCATION:${escapeText(where(ev, lang))}`,
-    `DESCRIPTION:${escapeText(`${ev.tagline[lang]}\n${ev.mapUrl}`)}`,
+    `DESCRIPTION:${escapeText(details(ev, lang))}`,
     `URL:${ev.mapUrl}`,
     'BEGIN:VALARM',
     'TRIGGER:-PT3H',
@@ -72,5 +75,5 @@ export const googleCalendarUrl = (ev: WeddingEvent, lang: Lang) =>
     text: title(ev, lang),
     dates: `${stamp(ev.start)}/${stamp(ev.end)}`,
     location: where(ev, lang),
-    details: `${ev.tagline[lang]}\n${ev.mapUrl}`,
+    details: details(ev, lang),
   }).toString()
