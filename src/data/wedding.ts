@@ -147,7 +147,7 @@ export const wedding = {
   hashtag: '#ManuranjanWedsKajal',
 
   contacts: [
-    { name: { en: 'Manuranjan', hi: 'मनुरंजन' }, relation: { en: 'Groom', hi: 'वर' }, phone: '+919576486987' },
+    { name: { en: 'Manuranjan Singh', hi: 'मनुरंजन सिंह' }, relation: { en: 'Groom', hi: 'वर' }, phone: '+919576486987' },
   ] satisfies Contact[],
 
   rsvp: {
