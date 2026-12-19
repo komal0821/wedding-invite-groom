@@ -63,6 +63,13 @@
 .field textarea {
   resize: vertical;
 }
+.field input[aria-invalid='true'],
+.field textarea[aria-invalid='true'] {
+  border-color: var(--rani-deep);
+}
+.req {
+  color: var(--rani-deep);
+}
 .phone-row {
   display: flex;
   gap: 8px;
@@ -235,6 +242,7 @@
   color: var(--gold-deep);
   margin-top: 2px;
   text-decoration: none;
+  white-space: nowrap;
 }
 .contact-actions {
   display: flex;
@@ -261,6 +269,33 @@
 }
 .icon-btn.wa {
   background: linear-gradient(135deg, #2bd46a, #128c4b);
+}
+/* phones: leave room for the whole number on one line */
+@media (max-width: 440px) {
+  .contact-card {
+    gap: 10px;
+    padding: 14px 12px;
+  }
+  .contact-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 17px;
+  }
+  .contact-info strong {
+    font-size: 17px;
+  }
+  .contact-actions {
+    gap: 6px;
+  }
+  .contact-actions .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 345px) {
+  .contact-avatar {
+    display: none;
+  }
 }
 
 /* ── Countdown ───────────────────────────────────────────── */

@@ -190,6 +190,10 @@ html.lang-hi .event-info {
     top: -46px;
     margin-left: -12px;
   }
+  /* second row: no line above it, so no dots (the first child is the line itself) */
+  .event-item:nth-child(n + 5) .event-node {
+    display: none;
+  }
   .event-card {
     height: 100%;
     transform-origin: 50% 100%;
@@ -343,8 +347,7 @@ html.lang-hi .event-info {
   background: linear-gradient(135deg, #e3c1c1, #9e4a5a);
   color: #fff;
 }
-.theme-wedding,
-.theme-reception {
+.theme-wedding {
   color: var(--gold-pale);
   background:
     radial-gradient(120% 70% at 50% 0%, rgba(220, 197, 154, 0.3), transparent 60%),
@@ -353,10 +356,22 @@ html.lang-hi .event-info {
 .theme-wedding .event-name {
   color: var(--gold-light);
 }
-.theme-wedding .btn-event,
-.theme-reception .btn-event {
+.theme-wedding .btn-event {
   background: linear-gradient(135deg, #ecdcb8, #b8955a 55%, #9a7a45);
   color: var(--maroon-deep);
+}
+.theme-reception {
+  color: #4a1f2b;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(255, 248, 240, 0.85), transparent 62%),
+    linear-gradient(170deg, #f1ddd6 0%, #e5c6c0 50%, #d2a5a3 100%);
+}
+.theme-reception .event-name {
+  color: #7a2e3e;
+}
+.theme-reception .btn-event {
+  background: linear-gradient(135deg, #8e4250, #6a2534);
+  color: #fbf0e6;
 }
 .theme-mehendi {
   color: #24360d;

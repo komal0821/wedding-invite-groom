@@ -31,7 +31,7 @@ export interface WeddingEvent {
    * e.g. { en: 'onwards', hi: 'से' } → "7:00 PM onwards" / "शाम 7:00 बजे से"
    */
   timeNote?: T
-  /** Optional extra line shown above the time, e.g. when the baraat departs */
+  /** Optional extra line shown above the time, e.g. when the baraat departs. **Stars** make text bold */
   scheduleNote?: T
   /** Hide the start time on the card (the calendar file and countdown still use it) */
   hideTime?: boolean
@@ -63,7 +63,7 @@ export interface Contact {
   phone: string
 }
 
-/** Groom's home in Motihari: Tilak, Haldi & Matkor and Sangeet & Mehendi */
+/** Groom's home in Motihari: every event except the wedding */
 const HOME = {
   venue: { en: 'Mithlesh Devi Sadan', hi: 'मिथलेश देवी सदन' },
   address: { en: 'Mathia Bhopat, Motihari, Bihar 845315', hi: 'मठिया भोपत, मोतिहारी, बिहार 845315' },
@@ -110,7 +110,7 @@ export const wedding = {
       name: { en: 'Tilak', hi: 'तिलक' },
       tagline: { en: 'The tilak ceremony at the groom’s home', hi: 'वर पक्ष के घर तिलक समारोह' },
       theme: 'tilak',
-      start: '2027-02-15T18:00:00+05:30',
+      start: '2027-02-15T16:00:00+05:30',
       end: '2027-02-15T22:00:00+05:30',
       timeNote: { en: 'onwards', hi: 'से' },
       ...HOME,
@@ -140,12 +140,22 @@ export const wedding = {
       tagline: { en: 'Seven pheras, a lifetime together', hi: 'सात फेरे, सात जन्मों का साथ' },
       theme: 'wedding',
       start: '2027-02-20T16:00:00+05:30',
-      scheduleNote: { en: 'Baraat departs at 2:00 PM from Mithlesh Devi Sadan, Mathia Bhopat, Motihari', hi: 'बारात प्रस्थान: दोपहर 2:00 बजे, मिथलेश देवी सदन, मठिया भोपत, मोतिहारी से' },
+      scheduleNote: { en: 'Baraat departs at **2:00 PM from Mithlesh Devi Sadan**, Mathia Bhopat, Motihari', hi: 'बारात प्रस्थान: **दोपहर 2:00 बजे, मिथलेश देवी सदन**, मठिया भोपत, मोतिहारी से' },
       end: '2027-02-21T02:00:00+05:30',
       hideTime: true,
       venue: { en: 'Aashiyana Palace', hi: 'आशियाना पैलेस' },
       address: { en: 'Sonpur, Bihar', hi: 'सोनपुर, बिहार' },
       mapUrl: 'https://maps.app.goo.gl/AaiQbkz5ALpjLkji7',
+    },
+    {
+      id: 'reception',
+      name: { en: 'Reception', hi: 'प्रीतिभोज' },
+      tagline: { en: 'Dinner and blessings for the newlyweds', hi: 'नवदंपति को आशीर्वाद एवं प्रीतिभोज' },
+      theme: 'reception',
+      start: '2027-02-22T16:00:00+05:30',
+      end: '2027-02-22T22:00:00+05:30',
+      timeNote: { en: 'onwards', hi: 'से' },
+      ...HOME,
     },
   ] satisfies WeddingEvent[],
 
@@ -221,7 +231,7 @@ export const wedding = {
   /** Link-preview text (WhatsApp / social) — shown before the guest picks a language */
   meta: {
     title: 'Manuranjan & Kajal · शुभ विवाह · Wedding Invitation',
-    description: 'You are cordially invited · आप सादर आमंत्रित हैं · 15–20 February 2027 · Motihari & Sonpur, Bihar',
+    description: 'You are cordially invited · आप सादर आमंत्रित हैं · 15–22 February 2027 · Motihari & Sonpur, Bihar',
     ogImage: 'images/og-image.jpg',
   },
 }

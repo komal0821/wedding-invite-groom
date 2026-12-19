@@ -1,9 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { wedding } from '../data/wedding'
 import { celebrate } from '../lib/confetti'
 import { guestName } from '../lib/guest'
 import { useLang } from '../lib/lang'
+import { getLenis, REDUCED } from '../lib/motion'
 import { Divider } from '../components/Divider'
 
 const SIDES = ['groom', 'bride', 'both'] as const
@@ -11,6 +12,30 @@ const DECLINE = 'decline'
 const SIDE_EN = { bride: "Bride's side", groom: "Groom's side", both: 'Both' }
 
 type Status = 'idle' | 'sending' | 'done'
+type FieldKey = 'errName' | 'errPhone' | 'errEvents' | 'errSide' | 'errNote'
+
+/** Indian numbers: 10 digits starting 6–9 (a typed 0 or 91 prefix is dropped). Others: 7–15 digits */
+function cleanPhone(code: string, phone: string) {
+  const cc = code.replace(/\D/g, '')
+  const digits = phone.replace(/\D/g, '')
+  if (cc !== '91') return cc && digits.length >= 7 && digits.length <= 15 ? digits : ''
+  const local = digits.replace(/^(0|91)(?=\d{10}$)/, '')
+  return /^[6-9]\d{9}$/.test(local) ? local : ''
+}
+
+const Star = () => (
+  <span className="req" aria-hidden>
+    {' *'}
+  </span>
+)
+
+function FieldError({ id, show, text }: { id: FieldKey; show: boolean; text: string }) {
+  return show ? (
+    <p className="form-error" role="alert" id={id}>
+      {text}
+    </p>
+  ) : null
+}
 
 function Chip({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: string }) {
   return (
@@ -53,17 +78,33 @@ export function Rsvp() {
   const [guests, setGuests] = useState(1)
   const [note, setNote] = useState('')
   const [status, setStatus] = useState<Status>('idle')
-  const [errorKey, setErrorKey] = useState<'' | 'errName' | 'errPhone' | 'errEvents' | 'errNetwork'>('')
+  const [errorKey, setErrorKey] = useState<'' | FieldKey | 'errNetwork'>('')
+  const form = useRef<HTMLFormElement>(null)
+
+  /** Show the message under the field, bring it into view and put the cursor there */
+  const fail = (key: FieldKey) => {
+    setErrorKey(key)
+    const field = form.current?.querySelector<HTMLElement>(`[data-field="${key}"]`)
+    if (!field) return
+    const target = field.querySelector<HTMLElement>('[data-focus]') ?? field.querySelector<HTMLElement>('input, textarea, button')
+    target?.focus({ preventScroll: true })
+    const lenis = getLenis()
+    if (lenis) lenis.scrollTo(field, { offset: -window.innerHeight * 0.25 })
+    else field.scrollIntoView({ block: 'center', behavior: REDUCED ? 'auto' : 'smooth' })
+  }
+  const clear = (key: FieldKey) => setErrorKey((k) => (k === key ? '' : k))
 
   const declined = events.includes(DECLINE)
   const eventName = (id: string, l: 'en' | 'hi') => wedding.events.find((e) => e.id === id)?.name[l] ?? id
 
-  const toggleEvent = (id: string) =>
+  const toggleEvent = (id: string) => {
+    clear('errEvents')
     setEvents((list) => {
       if (id === DECLINE) return list.includes(DECLINE) ? [] : [DECLINE]
       const base = list.filter((e) => e !== DECLINE)
       return base.includes(id) ? base.filter((e) => e !== id) : [...base, id]
     })
+  }
 
   const finish = () => {
     setStatus('done')
@@ -72,10 +113,12 @@ export function Rsvp() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
-    const digits = phone.replace(/\D/g, '')
-    if (name.trim().length < 2) return setErrorKey('errName')
-    if (digits.length < 7 || digits.length > 15) return setErrorKey('errPhone')
-    if (!events.length) return setErrorKey('errEvents')
+    const digits = cleanPhone(code, phone)
+    if (name.trim().length < 2) return fail('errName')
+    if (!digits) return fail('errPhone')
+    if (!events.length) return fail('errEvents')
+    if (!side) return fail('errSide')
+    if (note.trim().length < 2) return fail('errNote')
     setErrorKey('')
 
     if (!wedding.rsvp.scriptUrl) {
@@ -135,7 +178,7 @@ export function Rsvp() {
           {r.heading}
         </h2>
 
-        <form className="rsvp-card" onSubmit={submit} noValidate data-reveal>
+        <form ref={form} className="rsvp-card" onSubmit={submit} noValidate data-reveal>
           <AnimatePresence initial={false}>
             {!done && (
               <m.div
@@ -144,33 +187,64 @@ export function Rsvp() {
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
               >
-                <label className="field">
-                  <span>{r.name}</span>
-                  <input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" placeholder={r.namePh} />
+                <label className="field" data-field="errName">
+                  <span>
+                    {r.name}
+                    <Star />
+                  </span>
+                  <input
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value)
+                      clear('errName')
+                    }}
+                    autoComplete="name"
+                    placeholder={r.namePh}
+                    required
+                    aria-invalid={errorKey === 'errName'}
+                  />
+                  <FieldError id="errName" show={errorKey === 'errName'} text={r.errName} />
                 </label>
 
-                <label className="field">
-                  <span>{r.phone}</span>
+                <label className="field" data-field="errPhone">
+                  <span>
+                    {r.phone}
+                    <Star />
+                  </span>
                   <div className="phone-row">
                     <input
                       className="phone-code"
                       value={code}
-                      onChange={(e) => setCode(e.target.value)}
+                      onChange={(e) => {
+                        setCode(e.target.value)
+                        clear('errPhone')
+                      }}
                       inputMode="tel"
                       aria-label="Country code"
                     />
                     <input
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
+                      onChange={(e) => {
+                        setPhone(e.target.value)
+                        clear('errPhone')
+                      }}
                       inputMode="tel"
                       autoComplete="tel-national"
                       placeholder="00000 00000"
+                      data-focus
+                      required
+                      aria-label={r.phone}
+                      aria-invalid={errorKey === 'errPhone'}
                     />
                   </div>
+                  <FieldError id="errPhone" show={errorKey === 'errPhone'} text={r.errPhone} />
                 </label>
 
-                <fieldset className="field">
-                  <legend>{r.attending}</legend>
+                <fieldset className="field" data-field="errEvents">
+                  <legend>
+                    {r.attending}
+                    <Star />
+                  </legend>
                   <div className="chips">
                     {wedding.events.map((ev) => (
                       <Chip key={ev.id} selected={events.includes(ev.id)} onClick={() => toggleEvent(ev.id)}>
@@ -181,11 +255,15 @@ export function Rsvp() {
                       {r.decline}
                     </Chip>
                   </div>
+                  <FieldError id="errEvents" show={errorKey === 'errEvents'} text={r.errEvents} />
                 </fieldset>
 
                 {!declined && (
                   <div className="field">
-                    <span>{r.guests}</span>
+                    <span>
+                      {r.guests}
+                      <Star />
+                    </span>
                     <div className="stepper">
                       <button type="button" onClick={() => setGuests((g) => Math.max(1, g - 1))} aria-label={r.fewer}>
                         −
@@ -200,26 +278,48 @@ export function Rsvp() {
                   </div>
                 )}
 
-                <fieldset className="field">
-                  <legend>{r.side}</legend>
+                <fieldset className="field" data-field="errSide">
+                  <legend>
+                    {r.side}
+                    <Star />
+                  </legend>
                   <div className="chips">
                     {SIDES.map((k) => (
-                      <Chip key={k} selected={side === k} onClick={() => setSide(side === k ? '' : k)}>
+                      <Chip key={k} selected={side === k} onClick={() => {
+                          setSide(k)
+                          clear('errSide')
+                        }}
+                      >
                         {r.sides[k]}
                       </Chip>
                     ))}
                   </div>
+                  <FieldError id="errSide" show={errorKey === 'errSide'} text={r.errSide} />
                 </fieldset>
 
-                <label className="field">
-                  <span>{r.note}</span>
-                  <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} placeholder={r.notePh} />
+                <label className="field" data-field="errNote">
+                  <span>
+                    {r.note}
+                    <Star />
+                  </span>
+                  <textarea
+                    value={note}
+                    onChange={(e) => {
+                      setNote(e.target.value)
+                      clear('errNote')
+                    }}
+                    rows={3}
+                    placeholder={r.notePh}
+                    required
+                    aria-invalid={errorKey === 'errNote'}
+                  />
+                  <FieldError id="errNote" show={errorKey === 'errNote'} text={r.errNote} />
                 </label>
 
                 <AnimatePresence>
-                  {errorKey && (
+                  {errorKey === 'errNetwork' && (
                     <m.p className="form-error" role="alert" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                      {r[errorKey]}
+                      {r.errNetwork}
                     </m.p>
                   )}
                 </AnimatePresence>

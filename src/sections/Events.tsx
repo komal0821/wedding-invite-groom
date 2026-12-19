@@ -41,7 +41,7 @@ function EventCard({ ev }: { ev: WeddingEvent }) {
           {ev.scheduleNote && (
             <li>
               <ClockIcon />
-              {t(ev.scheduleNote)}
+              <span>{t(ev.scheduleNote).split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}</span>
             </li>
           )}
           {!ev.hideTime && (

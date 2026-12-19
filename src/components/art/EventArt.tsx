@@ -132,9 +132,55 @@ function TilakDeco() {
   )
 }
 
+/** Evening reception: strings of fairy lights and a candle-lit chandelier */
+function ReceptionDeco() {
+  const strand = (x0: number, dir: 1 | -1) =>
+    [0.14, 0.32, 0.5, 0.68, 0.86].map((k, i) => {
+      const x = x0 + dir * 124 * k
+      const y = 8 + 4 * 26 * k * (1 - k)
+      return (
+        <g key={`${x0}-${i}`} className="sway" style={{ animationDelay: `${-i * 0.45}s` }}>
+          <path d={`M${x} ${y}v6`} stroke="#a8763a" strokeWidth=".8" />
+          <circle cx={x} cy={y + 11} r="8" fill="#ffc94d" opacity=".3" />
+          <ellipse cx={x} cy={y + 11} rx="3.2" ry="4.4" fill="#ffd873" stroke="#c0904a" strokeWidth=".6" />
+        </g>
+      )
+    })
+  return (
+    <svg viewBox="0 0 320 90" preserveAspectRatio="xMidYMin slice" aria-hidden>
+      <path d="M0 8q62 52 124 0M320 8q-62 52 -124 0" fill="none" stroke="#a8763a" strokeWidth="1" />
+      {strand(0, 1)}
+      {strand(320, -1)}
+      {/* chandelier */}
+      <circle cx="160" cy="44" r="40" fill="#fff" opacity=".45" />
+      <g fill="none" stroke="#a8763a" strokeWidth="1.5" strokeLinecap="round">
+        <path d="M160 0v24" />
+        <path d="M160 58c-12 8-24 4-24-8M160 58c12 8 24 4 24-8" />
+        <path d="M160 60c-22 14-42 6-42-12M160 60c22 14 42 6 42-12" />
+      </g>
+      <path d="M160 22c7 7 7 13 2 19 6 6 5 14-2 21-7-7-8-15-2-21-5-6-5-12 2-19z" fill="#c0904a" stroke="#8a5f2c" strokeWidth=".6" />
+      {[118, 136, 184, 202].map((x) => (
+        <g key={x} transform={`translate(${x} ${x === 118 || x === 202 ? 46 : 48})`}>
+          <path d="M-5 2h10l-2 3h-6z" fill="#c0904a" />
+          <path d="M-1.8 2v-9h3.6v9z" fill="#fffaf0" stroke="#c0904a" strokeWidth=".4" />
+          <g className="flicker-fire">
+            <path d="M0 -7c-3-3-3-6 0-10 3 4 3 7 0 10z" fill="#f0902a" />
+          </g>
+        </g>
+      ))}
+      <g fill="#fff" stroke="#a8763a" strokeWidth=".4">
+        {[[127, 68], [143, 67], [160, 70], [177, 67], [193, 68]].map(([x, y]) => (
+          <path key={x} d={`M${x} ${y}l2.4 5-2.4 5-2.4-5z`} />
+        ))}
+      </g>
+    </svg>
+  )
+}
+
 export function EventDeco({ theme }: { theme: EventTheme }) {
   if (theme === 'tilak') return <TilakDeco />
   if (theme === 'haldi' || theme === 'mehendi') return <HaldiDeco />
   if (theme === 'sangeet') return <SangeetDeco />
+  if (theme === 'reception') return <ReceptionDeco />
   return <WeddingDeco />
 }

@@ -27,7 +27,7 @@ const title = (ev: WeddingEvent, lang: Lang) =>
 const where = (ev: WeddingEvent, lang: Lang) => `${ev.venue[lang]}, ${ev.address[lang]}`
 
 const details = (ev: WeddingEvent, lang: Lang) =>
-  [ev.tagline[lang], ev.scheduleNote?.[lang], ev.mapUrl].filter(Boolean).join('\n')
+  [ev.tagline[lang], ev.scheduleNote?.[lang].replace(/\*\*/g, ''), ev.mapUrl].filter(Boolean).join('\n')
 
 export function buildIcs(ev: WeddingEvent, lang: Lang) {
   const lines = [
