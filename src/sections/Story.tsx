@@ -110,7 +110,7 @@ export function Story() {
             ))}
           </p>
           <p className="story-sign script">
-            {t(wedding.bride.name)} {s.hero.amp} {t(wedding.groom.name)}
+            {t(wedding.groom.name)} {s.hero.amp} {t(wedding.bride.name)}
           </p>
         </div>
       </div>

@@ -59,9 +59,12 @@ export interface Contact {
   phone: string
 }
 
-/** House No. 116, Road No. 3, Rajput Colony, Hajipur: Haldi & Matkor and Sangeet & Mehendi */
-const HOME_MAP = 'https://maps.app.goo.gl/XFChrd1UpP8LTvEH7'
-
+/** Groom's home in Motihari: Tilak, Haldi & Matkor and Sangeet & Mehendi */
+const HOME = {
+  venue: { en: 'Mithlesh Devi Sadan', hi: 'मिथलेश देवी सदन' },
+  address: { en: 'Mathia Bhopat, Motihari, Bihar 845315', hi: 'मठिया भोपत, मोतिहारी, बिहार 845315' },
+  mapUrl: 'https://maps.app.goo.gl/p1HuQbzdvR8LwqzQ9',
+}
 
 export const wedding = {
   /** ✏️ The final public URL (needed for the WhatsApp link preview image) */
@@ -94,8 +97,8 @@ export const wedding = {
     photo: 'images/groom.webp',
   } satisfies Person,
 
-  /** ✏️ Wedding start (hearts + countdown). Time not confirmed yet — set to 7 PM. */
-  weddingDate: '2027-02-20T19:00:00+05:30',
+  /** Wedding start (hearts + countdown). Keep in step with the wedding event below. */
+  weddingDate: '2027-02-20T16:00:00+05:30',
 
   events: [
     {
@@ -103,12 +106,10 @@ export const wedding = {
       name: { en: 'Tilak', hi: 'तिलक' },
       tagline: { en: 'The tilak ceremony at the groom’s home', hi: 'वर पक्ष के घर तिलक समारोह' },
       theme: 'tilak',
-      start: '2027-02-15T11:00:00+05:30', // ✏️ time not confirmed
-      end: '2027-02-15T18:00:00+05:30',
+      start: '2027-02-15T18:00:00+05:30',
+      end: '2027-02-15T22:00:00+05:30',
       timeNote: { en: 'onwards', hi: 'से' },
-      venue: { en: 'Mithlesh Devi Sadan', hi: 'मिथलेश देवी सदन' },
-      address: { en: 'Mathia Bhopat, Motihari, Bihar 845315', hi: 'मठिया भोपत, मोतिहारी, बिहार 845315' },
-      mapUrl: 'https://maps.app.goo.gl/p1HuQbzdvR8LwqzQ9',
+      ...HOME,
     },
     {
       id: 'haldi',
@@ -117,10 +118,7 @@ export const wedding = {
       theme: 'haldi',
       start: '2027-02-18T17:30:00+05:30',
       end: '2027-02-18T22:00:00+05:30',
-      venue: { en: 'House No. 116, Road No. 3', hi: 'मकान नं. 116, रोड नं. 3' },
-      address: { en: 'Rajput Colony, Rajput Nagar, Hajipur, Bihar 844101', hi: 'राजपूत कॉलोनी, राजपूत नगर, हाजीपुर, बिहार 844101' },
-      mapUrl: HOME_MAP,
-      dressCode: { en: 'A touch of yellow', hi: 'पीले परिधान' },
+      ...HOME,
     },
     {
       id: 'sangeet',
@@ -130,16 +128,14 @@ export const wedding = {
       start: '2027-02-19T17:30:00+05:30',
       end: '2027-02-19T23:59:00+05:30',
       timeNote: { en: 'onwards — till you can dance!', hi: 'से — जब तक आप नाच सकें!' },
-      venue: { en: 'House No. 116, Road No. 3', hi: 'मकान नं. 116, रोड नं. 3' },
-      address: { en: 'Rajput Colony, Rajput Nagar, Hajipur, Bihar 844101', hi: 'राजपूत कॉलोनी, राजपूत नगर, हाजीपुर, बिहार 844101' },
-      mapUrl: HOME_MAP,
+      ...HOME,
     },
     {
       id: 'wedding',
       name: { en: 'Wedding', hi: 'शुभ विवाह' },
       tagline: { en: 'Seven pheras, a lifetime together', hi: 'सात फेरे, सात जन्मों का साथ' },
       theme: 'wedding',
-      start: '2027-02-20T19:00:00+05:30', // ✏️ time not confirmed
+      start: '2027-02-20T16:00:00+05:30',
       end: '2027-02-21T02:00:00+05:30',
       timeNote: { en: 'onwards', hi: 'से' },
       venue: { en: 'Aashiyana Palace', hi: 'आशियाना पैलेस' },
@@ -148,11 +144,10 @@ export const wedding = {
     },
   ] satisfies WeddingEvent[],
 
-  hashtag: '#KajalWedsManuranjan',
+  hashtag: '#ManuranjanWedsKajal',
 
   contacts: [
-    { name: { en: 'Mr Amresh Singh', hi: 'श्री अमरेश सिंह' }, relation: { en: 'Father of the Bride', hi: 'वधू के पिता' }, phone: '+916201646432' },
-    { name: { en: 'Mrs Pushpa Singh', hi: 'श्रीमती पुष्पा सिंह' }, relation: { en: 'Mother of the Bride', hi: 'वधू की माता' }, phone: '+918051154165' },
+    { name: { en: 'Manuranjan', hi: 'मनुरंजन' }, relation: { en: 'Groom', hi: 'वर' }, phone: '+919576486987' },
   ] satisfies Contact[],
 
   rsvp: {
@@ -180,8 +175,8 @@ export const wedding = {
   story: {
     title: { en: 'Two Families, One Bond', hi: 'दो परिवार, एक बंधन' },
     message: {
-      en: 'With the grace of the Almighty and the blessings of our elders, two families come together to celebrate a new beginning. As Kajal and Manuranjan begin their journey of togetherness, our joy will be complete only with your presence and blessings. We look forward to welcoming you with all our hearts.',
-      hi: 'ईश्वर की असीम कृपा और बड़ों के आशीर्वाद से दो परिवार एक नए रिश्ते में बंध रहे हैं। काजल और मनुरंजन अपने जीवन की नई यात्रा आरंभ कर रहे हैं। आपकी उपस्थिति और आशीर्वाद से ही हमारी खुशियाँ पूर्ण होंगी। आपके आगमन की हार्दिक प्रतीक्षा रहेगी।',
+      en: 'With the grace of the Almighty and the blessings of our elders, two families come together to celebrate a new beginning. As Manuranjan and Kajal begin their journey of togetherness, our joy will be complete only with your presence and blessings. We look forward to welcoming you with all our hearts.',
+      hi: 'ईश्वर की असीम कृपा और बड़ों के आशीर्वाद से दो परिवार एक नए रिश्ते में बंध रहे हैं। मनुरंजन और काजल अपने जीवन की नई यात्रा आरंभ कर रहे हैं। आपकी उपस्थिति और आशीर्वाद से ही हमारी खुशियाँ पूर्ण होंगी। आपके आगमन की हार्दिक प्रतीक्षा रहेगी।',
     },
   },
 
@@ -220,8 +215,8 @@ export const wedding = {
 
   /** Link-preview text (WhatsApp / social) — shown before the guest picks a language */
   meta: {
-    title: 'Kajal & Manuranjan · शुभ विवाह · Wedding Invitation',
-    description: 'You are cordially invited · आप सादर आमंत्रित हैं · 15–20 February 2027 · Motihari, Hajipur & Sonpur, Bihar',
+    title: 'Manuranjan & Kajal · शुभ विवाह · Wedding Invitation',
+    description: 'You are cordially invited · आप सादर आमंत्रित हैं · 15–20 February 2027 · Motihari & Sonpur, Bihar',
     ogImage: 'images/og-image.jpg',
   },
 }

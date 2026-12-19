@@ -11,7 +11,7 @@ import { useLang } from '../lib/lang'
 
 /**
  * The invitation itself, in a palace garden: Ganesh, "Shree Ganeshay Namah",
- * the opening lines, then bride and groom with their parents.
+ * the opening lines, then groom and bride with their parents.
  */
 export function Hero({ play }: { play: boolean }) {
   const ref = useRef<HTMLElement>(null)
@@ -65,7 +65,7 @@ export function Hero({ play }: { play: boolean }) {
   )
 
   return (
-    <section ref={ref} className={`hero ${painted ? 'is-painted' : ''}`} aria-label={`${t(bride.name)} & ${t(groom.name)}`}>
+    <section ref={ref} className={`hero ${painted ? 'is-painted' : ''}`} aria-label={`${t(groom.name)} & ${t(bride.name)}`}>
       <div className="hero-bg" aria-hidden>
         <Art src={wedding.images.heroBg} eager>
           {null}
@@ -121,16 +121,6 @@ export function Hero({ play }: { play: boolean }) {
         <p className="iv-line iv-request">{h.invite}</p>
 
         <h1 className="iv-names">
-          <span className="iv-name">{t(bride.name)}</span>
-          {t(bride.grandparents) && (
-            <span className="iv-parents iv-grand">
-              {h.granddaughterOf} {t(bride.grandparents)}
-            </span>
-          )}
-          <span className="iv-parents">
-            {h.daughterOf} {t(bride.parents)}
-          </span>
-          <span className="iv-amp">&amp;</span>
           <span className="iv-name">{t(groom.name)}</span>
           {t(groom.grandparents) && (
             <span className="iv-parents iv-grand">
@@ -139,6 +129,16 @@ export function Hero({ play }: { play: boolean }) {
           )}
           <span className="iv-parents">
             {h.sonOf} {t(groom.parents)}
+          </span>
+          <span className="iv-amp">&amp;</span>
+          <span className="iv-name">{t(bride.name)}</span>
+          {t(bride.grandparents) && (
+            <span className="iv-parents iv-grand">
+              {h.granddaughterOf} {t(bride.grandparents)}
+            </span>
+          )}
+          <span className="iv-parents">
+            {h.daughterOf} {t(bride.parents)}
           </span>
         </h1>
         <p className="iv-date">{longDate(wedding.weddingDate, lang)}</p>

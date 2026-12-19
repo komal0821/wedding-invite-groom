@@ -23,7 +23,7 @@ const fold = (line: string) => {
 }
 
 const title = (ev: WeddingEvent, lang: Lang) =>
-  `${ev.name[lang]} · ${wedding.bride.name[lang]} ${lang === 'hi' ? 'संग' : '&'} ${wedding.groom.name[lang]}`
+  `${ev.name[lang]} · ${wedding.groom.name[lang]} ${lang === 'hi' ? 'संग' : '&'} ${wedding.bride.name[lang]}`
 const where = (ev: WeddingEvent, lang: Lang) => `${ev.venue[lang]}, ${ev.address[lang]}`
 
 export function buildIcs(ev: WeddingEvent, lang: Lang) {
@@ -34,7 +34,7 @@ export function buildIcs(ev: WeddingEvent, lang: Lang) {
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${ev.id}-${stamp(ev.start)}@wedding-invite`,
+    `UID:${ev.id}-${stamp(ev.start)}@wedding-invite-manu`,
     `DTSTAMP:${stamp(new Date().toISOString())}`,
     `DTSTART:${stamp(ev.start)}`,
     `DTEND:${stamp(ev.end)}`,
@@ -58,7 +58,7 @@ export function downloadIcs(ev: WeddingEvent, lang: Lang) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')
   a.href = url
-  a.download = `${ev.id}-${wedding.bride.name.en}-${wedding.groom.name.en}.ics`.toLowerCase()
+  a.download = `${ev.id}-${wedding.groom.name.en}-${wedding.bride.name.en}.ics`.toLowerCase()
   document.body.appendChild(a)
   a.click()
   a.remove()

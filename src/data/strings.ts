@@ -39,7 +39,7 @@ export const strings = {
     saveDate: { eyebrow: 'Save the date', heading: 'A Date to Remember', day: 'Day', month: 'Month', year: 'Year' },
     meet: {
       eyebrow: 'Two hearts, one journey',
-      heading: 'Meet the Bride & Groom',
+      heading: 'Meet the Groom & Bride',
       bride: 'The Bride',
       groom: 'The Groom',
       tap: 'Tap me',

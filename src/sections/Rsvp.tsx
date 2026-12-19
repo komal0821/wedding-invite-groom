@@ -6,7 +6,7 @@ import { guestName } from '../lib/guest'
 import { useLang } from '../lib/lang'
 import { Divider } from '../components/Divider'
 
-const SIDES = ['bride', 'groom', 'both'] as const
+const SIDES = ['groom', 'bride', 'both'] as const
 const DECLINE = 'decline'
 const SIDE_EN = { bride: "Bride's side", groom: "Groom's side", both: 'Both' }
 
@@ -81,7 +81,7 @@ export function Rsvp() {
     if (!wedding.rsvp.scriptUrl) {
       // No Sheet configured: hand the RSVP to WhatsApp instead (synchronously, so pop-up blockers allow it)
       const w = r.wa
-      const couple = `${t(wedding.bride.name)} ${s.hero.amp} ${t(wedding.groom.name)}`
+      const couple = `${t(wedding.groom.name)} ${s.hero.amp} ${t(wedding.bride.name)}`
       const text = [
         w.title(couple),
         `${w.name}: ${name.trim()}`,

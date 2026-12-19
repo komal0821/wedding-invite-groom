@@ -10,7 +10,7 @@ function PhotoCard({ person, who }: { person: Person; who: 'bride' | 'groom' }) 
   const { t, s } = useLang()
 
   return (
-    <figure className="couple-card" data-reveal={who === 'bride' ? 'left' : 'right'}>
+    <figure className="couple-card" data-reveal={who === 'groom' ? 'left' : 'right'}>
       <button className="flip" onClick={() => setFlipped((f) => !f)} aria-pressed={flipped} aria-label={`${t(person.name)}: ${s.meet.about}`}>
         <m.div
           className="flip-inner"
@@ -50,8 +50,8 @@ export function MeetCouple() {
           {s.meet.heading}
         </h2>
         <div className="couple-grid">
-          <PhotoCard person={wedding.bride} who="bride" />
           <PhotoCard person={wedding.groom} who="groom" />
+          <PhotoCard person={wedding.bride} who="bride" />
         </div>
       </div>
     </section>

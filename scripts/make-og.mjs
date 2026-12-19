@@ -81,8 +81,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 <div class="frame"></div>
 <div class="copy">
   <div class="shubh">॥ शुभ विवाह ॥ &nbsp;·&nbsp; पधारो म्हारे देस</div>
-  <div class="names">${esc(wedding.bride.name.en)} <span class="amp">&amp;</span> ${esc(wedding.groom.name.en)}</div>
-  <div class="hindi">${esc(wedding.bride.name.hi)} संग ${esc(wedding.groom.name.hi)}</div>
+  <div class="names">${esc(wedding.groom.name.en)} <span class="amp">&amp;</span> ${esc(wedding.bride.name.en)}</div>
+  <div class="hindi">${esc(wedding.groom.name.hi)} संग ${esc(wedding.bride.name.hi)}</div>
   <div class="date">${esc(date)}</div>
 </div>
 </body></html>`

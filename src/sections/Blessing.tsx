@@ -49,18 +49,18 @@ export function Blessing() {
         <Divider />
         <div className="elders">
           <p className="eyebrow">{b.intro}</p>
-          <p className="family-label">{b.brideParents}</p>
-          <p className="family">{t(bride.parents)}</p>
-          <span className="family-and script">{b.and}</span>
           <p className="family-label">{b.groomParents}</p>
           <p className="family">{t(groom.parents)}</p>
+          <span className="family-and script">{b.and}</span>
+          <p className="family-label">{b.brideParents}</p>
+          <p className="family">{t(bride.parents)}</p>
           {b.inviteBefore && <p className="lead invite-line">{b.inviteBefore}</p>}
           <p className="invite-names script shimmer">
-            {t(bride.formalName)}
+            {t(groom.formalName)}
             <br />
             <span>{b.with}</span>
             <br />
-            {t(groom.formalName)}
+            {t(bride.formalName)}
           </p>
           {b.inviteAfter && <p className="lead invite-line invite-after">{b.inviteAfter}</p>}
         </div>

@@ -22,7 +22,7 @@ export function MandapReveal() {
   const ref = useRef<HTMLElement>(null)
   const { lang, t, s } = useLang()
   const wed = wedding.events.find((e) => e.id === 'wedding')
-  const names = `${t(wedding.bride.name)} ${s.hero.amp} ${t(wedding.groom.name)}`
+  const names = `${t(wedding.groom.name)} ${s.hero.amp} ${t(wedding.bride.name)}`
 
   // The scene is revealed by light spreading out from the sacred fire, then a gold gleam
   // sweeps across it; afterwards the painting breathes slowly

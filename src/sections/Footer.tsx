@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer className="footer on-dark">
       <div className="footer-crest" data-reveal="zoom">
-        <Crest initials={`${wedding.bride.name.en[0]}${wedding.groom.name.en[0]}`} />
+        <Crest initials={`${wedding.groom.name.en[0]}${wedding.bride.name.en[0]}`} />
       </div>
       <p className="footer-with" data-reveal>
         {s.footer.with}
