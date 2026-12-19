@@ -44,10 +44,12 @@ function EventCard({ ev }: { ev: WeddingEvent }) {
               {t(ev.scheduleNote)}
             </li>
           )}
-          <li>
-            <ClockIcon />
-            {eventTime(ev, lang)}
-          </li>
+          {!ev.hideTime && (
+            <li>
+              <ClockIcon />
+              {eventTime(ev, lang)}
+            </li>
+          )}
           <li>
             <PinIcon />
             <span>

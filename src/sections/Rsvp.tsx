@@ -164,7 +164,7 @@ export function Rsvp() {
                       onChange={(e) => setPhone(e.target.value)}
                       inputMode="tel"
                       autoComplete="tel-national"
-                      placeholder="98765 43210"
+                      placeholder="00000 00000"
                     />
                   </div>
                 </label>

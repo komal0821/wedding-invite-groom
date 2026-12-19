@@ -33,6 +33,8 @@ export interface WeddingEvent {
   timeNote?: T
   /** Optional extra line shown above the time, e.g. when the baraat departs */
   scheduleNote?: T
+  /** Hide the start time on the card (the calendar file and countdown still use it) */
+  hideTime?: boolean
   venue: T
   address: T
   /** Google Maps link ("Share" → "Copy link" in the Maps app) */
@@ -138,9 +140,9 @@ export const wedding = {
       tagline: { en: 'Seven pheras, a lifetime together', hi: 'सात फेरे, सात जन्मों का साथ' },
       theme: 'wedding',
       start: '2027-02-20T16:00:00+05:30',
-      scheduleNote: { en: 'Baraat departs at 2:00 PM', hi: 'बारात प्रस्थान: दोपहर 2:00 बजे' },
+      scheduleNote: { en: 'Baraat departs at 2:00 PM from Mithlesh Devi Sadan, Mathia Bhopat, Motihari', hi: 'बारात प्रस्थान: दोपहर 2:00 बजे, मिथलेश देवी सदन, मठिया भोपत, मोतिहारी से' },
       end: '2027-02-21T02:00:00+05:30',
-      timeNote: { en: 'onwards', hi: 'से' },
+      hideTime: true,
       venue: { en: 'Aashiyana Palace', hi: 'आशियाना पैलेस' },
       address: { en: 'Sonpur, Bihar', hi: 'सोनपुर, बिहार' },
       mapUrl: 'https://maps.app.goo.gl/AaiQbkz5ALpjLkji7',
